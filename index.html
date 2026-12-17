@@ -271,6 +271,51 @@
       color: var(--primary-dark);
     }
 
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .gallery-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      aspect-ratio: 16 / 10;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      padding: 0.6rem 0.85rem;
+      background: linear-gradient(to top, rgba(7, 53, 73, 0.85), transparent);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .gallery-card.featured {
+      grid-column: span 2;
+      aspect-ratio: 21 / 9;
+    }
+
     /* Highlights */
     .highlights-list {
       list-style: none;
@@ -614,8 +659,13 @@
       }
       .trust-strip,
       .highlights-list,
-      .inc-grid {
+      .inc-grid,
+      .gallery-grid {
         grid-template-columns: 1fr;
+      }
+      .gallery-card.featured {
+        grid-column: span 1;
+        aspect-ratio: 16 / 10;
       }
       .nav-links {
         display: none;
@@ -634,6 +684,7 @@
       </a>
       <nav class="nav-links">
         <a href="#overview">نظرة عامة</a>
+        <a href="#gallery">معرض الصور</a>
         <a href="#highlights">المميزات</a>
         <a href="#itinerary">برنامج الرحلة</a>
         <a href="#faq">الأسئلة الشائعة</a>
@@ -661,6 +712,7 @@
   <div class="tabs-bar">
     <div class="tabs-inner">
       <a href="#overview" class="tab-link active">نظرة عامة</a>
+      <a href="#gallery" class="tab-link">معرض الصور</a>
       <a href="#highlights" class="tab-link">أبرز المميزات</a>
       <a href="#itinerary" class="tab-link">برنامج الرحلة</a>
       <a href="#included" class="tab-link">ما يشمله العرض</a>
@@ -690,6 +742,33 @@
           في تجربة مريحة وآمنة بإشراف <strong>ربان متمرس</strong>. تناسب الجولة العائلات،
           الأصدقاء، وكل من يبحث عن استراحة بحرية حقيقية بعيداً عن صخب المدينة.
         </p>
+      </section>
+
+      <!-- Gallery -->
+      <section id="gallery" class="section-card">
+        <h2>📸 لقطات من الساحل وعرض البحر</h2>
+        <div class="gallery-grid">
+          <div class="gallery-card featured">
+            <img src="https://images.trvl-media.com/place/553248635997166772/14b338f0-ba2f-49fc-bc9e-9f2d1d6bf738.jpg" alt="إطلالة من عرض البحر نحو المرتفعات الساحلية" loading="lazy" />
+            <div class="gallery-caption">من عرض البحر نحو المرتفعات الصخرية</div>
+          </div>
+          <div class="gallery-card">
+            <img src="https://media.istockphoto.com/id/1272457790/photo/denia-sunset-sailboat-from-the-mediterranean-sea-alicante-spain.jpg?s=612x612&w=0&k=20&c=yTqxDhnpXFIE9jpj1OSwlRofA2tZUn7DNypHV3vp3aQ=" alt="قارب شراعي في عرض البحر عند الغروب" loading="lazy" />
+            <div class="gallery-caption">أجواء الغروب الساحرة في البحر المتوسط</div>
+          </div>
+          <div class="gallery-card">
+            <img src="https://www.adventurealgeria.com/wp-content/uploads/2021/01/oran.jpg" alt="إطلالة سانتا كروز على ساحل وهران" loading="lazy" />
+            <div class="gallery-caption">إطلالة سانتا كروز على خليج وهران</div>
+          </div>
+          <div class="gallery-card">
+            <img src="https://journals.openedition.org/etudescaribeennes/docannexe/image/4431/img-7.jpg" alt="الأمواج والشريط الساحلي لوهران" loading="lazy" />
+            <div class="gallery-caption">الشريط الساحلي والمياه الفيروزية</div>
+          </div>
+          <div class="gallery-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/9b/MOts_Murdjajou_surplombant_Oran_%2813%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="خليج المرسى الكبير والمرتفعات" loading="lazy" />
+            <div class="gallery-caption">خليج المرسى الكبير والمرتفعات</div>
+          </div>
+        </div>
       </section>
 
       <!-- Highlights -->
